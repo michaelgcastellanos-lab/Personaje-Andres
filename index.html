@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Creacion de persomaje | Andrés CG</title>
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    :root{
+      --red:#6D0303;
+      --macaroon:#B38F6F;
+      --egret:#F9F6E1;
+      --dark:#050505;
+      --glass:rgba(255,255,255,0.04);
+      --border:rgba(255,255,255,0.08);
+    }
+
+    body{
+      background:
+      radial-gradient(circle at top left, #240000 0%, #070707 45%),
+      #050505;
+      color:var(--egret);
+      font-family:'Montserrat', sans-serif;
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    .container{
+      width:100%;
+      min-height:100vh;
+      display:grid;
+      grid-template-columns: 280px 1fr 280px;
+    }
+
+    /* ======================
+       LEFT SIDEBAR
+    ====================== */
+
+    .sidebar{
+      border-right:1px solid var(--border);
+      padding:40px 25px;
+      background:linear-gradient(to bottom,#120000,#050505);
+    }
+
+    .logo{
+      width:180px;
+      margin:0 auto 40px;
+      display:block;
+      filter:drop-shadow(0 0 10px rgba(109,3,3,.5));
+    }
+
+    .sidebar h3{
+      font-family:'Cinzel', serif;
+      letter-spacing:5px;
+      font-size:14px;
+      color:var(--macaroon);
+      margin-bottom:25px;
+    }
+
+    .menu{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .menu button{
+      background:transparent;
+      border:1px solid transparent;
+      color:var(--egret);
+      padding:16px 18px;
+      text-align:left;
+      border-radius:16px;
+      cursor:pointer;
+      transition:.3s;
+      font-size:15px;
+      font-weight:500;
+    }
+
+    .menu button:hover{
+      border:1px solid var(--red);
+      background:rgba(109,3,3,.15);
+      transform:translateX(5px);
+    }
+
+    .menu button.active{
+      background:linear-gradient(
+      90deg,
+      rgba(109,3,3,.4),
+      rgba(179,143,111,.12)
+      );
+      border:1px solid var(--red);
+      box-shadow:0 0 20px rgba(109,3,3,.25);
+    }
+
+    /* ======================
+       CENTER
+    ====================== */
+
+    .viewer{
+      padding:50px;
+    }
+
+    .section-number{
+      color:var(--red);
+      font-size:70px;
+      font-family:'Cinzel', serif;
+      opacity:.6;
+    }
+
+    .title-area{
+      display:flex;
+      align-items:center;
+      gap:25px;
+      margin-bottom:40px;
+    }
+
+    .title-content h1{
+      font-family:'Cinzel', serif;
+      font-size:52px;
+      font-weight:500;
+      color:var(--egret);
+    }
+
+    .line{
+      width:70px;
+      height:3px;
+      background:var(--red);
+      margin-top:12px;
+    }
+
+    .pdf-card{
+      width:100%;
+      background:rgba(8,8,8,.9);
+      border:1px solid rgba(179,143,111,.2);
+      border-radius:30px;
+      overflow:hidden;
+      box-shadow:0 0 30px rgba(0,0,0,.4);
+    }
+
+    .pdf-header{
+      padding:22px 28px;
+      border-bottom:1px solid rgba(255,255,255,.06);
+      display:flex;
+      align-items:center;
+      gap:12px;
+      background:rgba(109,3,3,.12);
+    }
+
+    .pdf-header h2{
+      font-size:14px;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      color:var(--macaroon);
+      font-weight:500;
+    }
+
+    iframe{
+      width:100%;
+      height:75vh;
+      border:none;
+      background:white;
+    }
+
+    /* ======================
+       RIGHT
+    ====================== */
+
+    .rightbar{
+      border-left:1px solid var(--border);
+      padding:40px 28px;
+      background:linear-gradient(to bottom,#070707,#130404);
+    }
+
+    .rightbar h3{
+      font-family:'Cinzel', serif;
+      letter-spacing:5px;
+      font-size:14px;
+      color:var(--macaroon);
+      margin-bottom:25px;
+    }
+
+    .concepts{
+      list-style:none;
+      display:flex;
+      flex-direction:column;
+      gap:22px;
+    }
+
+    .concepts li{
+      color:#d9d2bb;
+      position:relative;
+      padding-left:18px;
+      line-height:1.6;
+    }
+
+    .concepts li::before{
+      content:"◦";
+      position:absolute;
+      left:0;
+      color:var(--red);
+      font-size:22px;
+      top:-2px;
+    }
+
+    /* ======================
+       TABLET
+    ====================== */
+
+    @media(max-width:1100px){
+
+      .container{
+        grid-template-columns:240px 1fr;
+      }
+
+      .rightbar{
+        display:none;
+      }
+
+      .viewer{
+        padding:35px;
+      }
+
+      .title-content h1{
+        font-size:42px;
+      }
+
+    }
+
+    /* ======================
+       MOBILE
+    ====================== */
+
+    @media(max-width:768px){
+
+      .container{
+        display:flex;
+        flex-direction:column;
+      }
+
+      .sidebar{
+        border-right:none;
+        border-bottom:1px solid var(--border);
+        padding:30px 20px;
+      }
+
+      .logo{
+        width:130px;
+      }
+
+      .menu{
+        overflow-x:auto;
+        flex-direction:row;
+        padding-bottom:10px;
+      }
+
+      .menu button{
+        min-width:max-content;
+        white-space:nowrap;
+      }
+
+      .viewer{
+        padding:25px 18px;
+      }
+
+      .title-area{
+        gap:18px;
+        margin-bottom:25px;
+      }
+
+      .section-number{
+        font-size:40px;
+      }
+
+      .title-content h1{
+        font-size:30px;
+      }
+
+      iframe{
+        height:65vh;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- =====================
+         LEFT SIDEBAR
+    ====================== -->
+
+    <aside class="sidebar">
+
+      <!-- CAMBIA LA RUTA POR TU LOGO -->
+      <img src="logo.png" class="logo" alt="Logo Andrés CG">
+
+      <h3>ÍNDICE</h3>
+
+      <div class="menu">
+
+        <button class="active"
+        onclick="changePDF(
+        'Referentes',
+        'referentes.pdf',
+        this,
+        '01'
+        )">
+        Referentes 
+        </button>
+
+        <button onclick="changePDF(
+        'Formulario',
+        'formulario.pdf',
+        this,
+        '02'
+        )">
+        Formulario
+        </button>
+
+        <button onclick="changePDF(
+        'ConceptoGrafico',
+        'ConceptoGrafico.pdf',
+        this,
+        '03'
+        )">
+        Concepto gráfico
+        </button>
+        
+        <button onclick="changePDF(
+        'Idea',
+        'Idea.pdf',
+        this,
+        '05'
+        )">
+        Idea
+        </button>
+
+        <button onclick="changePDF(
+        'Sketch',
+        'sketch.pdf',
+        this,
+        '06'
+        )">
+        Sketch
+        </button>
+
+        <button onclick="changePDF(
+        'Wireframe',
+        'wireframe.pdf',
+        this,
+        '07'
+        )">
+        Wireframe
+        </button>
+
+        <button onclick="changePDF(
+        'Mockup',
+        'Mockup.pdf',
+        this,
+        '08'
+        )">
+        Mockup
+        </button>
+
+      
+
+      </div>
+
+    </aside>
+
+    <!-- =====================
+         CENTER CONTENT
+    ====================== -->
+
+    <main class="viewer">
+
+      <div class="title-area">
+
+        <div class="section-number" id="sectionNumber">
+          01
+        </div>
+
+        <div class="title-content">
+          <h1 id="mainTitle">Referentes</h1>
+          <div class="line"></div>
+        </div>
+
+      </div>
+
+      <div class="pdf-card">
+
+        <div class="pdf-header">
+          📄
+          <h2 id="pdfTitle">
+            referentes.pdf
+          </h2>
+        </div>
+
+        <!-- PDF -->
+        <iframe
+        id="pdfViewer"
+        src="referentes.pdf">
+        </iframe>
+
+      </div>
+
+    </main>
+
+    <!-- =====================
+         RIGHT SIDEBAR
+    ====================== -->
+
+    <aside class="rightbar">
+
+      <h3>CONCEPTOS</h3>
+
+      <ul class="concepts">
+
+        <li>Diseño editorial minimalista</li>
+
+        <li>Interfaz inmersiva multimedia</li>
+
+        <li>Navegación interactiva</li>
+
+        <li>Visual elegante y cinematográfico</li>
+
+        <li>Experiencia responsive</li>
+
+        <li>Identidad visual oscura y premium</li>
+
+        <li>Uso de profundidad y glassmorphism</li>
+
+        <li>Tipografía serif + sans serif</li>
+
+        <li>Jerarquía visual clara</li>
+
+        <li>Portafolio creativo profesional</li>
+
+      </ul>
+
+    </aside>
+
+  </div>
+
+  <!-- =====================
+       JAVASCRIPT
+  ====================== -->
+
+  <script>
+
+    function changePDF(title, pdfPath, element, number){
+
+      document.getElementById("mainTitle").innerText = title;
+
+      document.getElementById("pdfTitle").innerText =
+      title + ".pdf";
+
+      document.getElementById("pdfViewer").src = pdfPath;
+
+      document.getElementById("sectionNumber").innerText =
+      number;
+
+      // ACTIVE BUTTON
+      let buttons =
+      document.querySelectorAll(".menu button");
+
+      buttons.forEach(btn => {
+        btn.classList.remove("active");
+      });
+
+      element.classList.add("active");
+
+    }
+
+  </script>
+
+</body>
+</html>
